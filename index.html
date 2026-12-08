@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#d20b35">
+  <meta name="description" content="Gestion des présences du personnel de MEDIA GRAPHICS.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MEDIA GRAPHICS">
+  <title>MEDIA GRAPHICS — Gestion des présences</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <section class="auth-screen" id="loginScreen">
+    <form class="auth-card" id="loginForm">
+      <div class="auth-brand">
+        <img class="auth-logo" src="assets/media-graphics-logo.jpg" alt="Logo MEDIA GRAPHICS">
+      </div>
+      <h1>Connexion</h1>
+      <p class="auth-intro">Connectez-vous pour accéder à votre espace personnel ou au tableau de bord administrateur.</p>
+      <div class="auth-fields">
+        <div class="field">
+          <label for="loginRole">Type de compte</label>
+          <select id="loginRole">
+            <option value="staff">Membre du personnel</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="loginId">Identifiant</label>
+          <input id="loginId" name="loginId" required autocomplete="username" placeholder="Ex. mg-001">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Mot de passe</label>
+          <input id="loginPassword" name="loginPassword" type="password" required autocomplete="current-password">
+        </div>
+        <div class="auth-error" id="loginError" aria-live="polite"></div>
+        <button class="primary-btn" type="submit" style="width:100%">Se connecter</button>
+      </div>
+      <div class="demo-credentials" id="demoCredentials">
+        <strong>Comptes de démonstration</strong><br>
+        Personnel : identifiant visible dans la liste du personnel, mot de passe provisoire <strong>MG-2026</strong>.<br>
+        Administrateur : <strong>admin</strong> / <strong>MG-Admin-2026</strong>.
+      </div>
+      <button class="secondary-btn install-app" id="installApp" type="button" hidden>Installer l’application</button>
+      <p class="install-help" id="installHelp" hidden>Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
+    </form>
+  </section>
+
+  <div class="app" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><img class="brand-logo" src="assets/media-graphics-logo.jpg" alt="Logo MEDIA GRAPHICS"></div>
+      <div class="nav-label">Espace administrateur</div>
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon" data-icon="grid"></span>Tableau de bord</button>
+        <button class="nav-item" data-page="attendance"><span class="nav-icon" data-icon="clock"></span>Présences</button>
+        <button class="nav-item" data-page="staff"><span class="nav-icon" data-icon="users"></span>Personnel</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon" data-icon="chart"></span>Rapports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="admin-card">
+          <div class="avatar">AD</div>
+          <div><div class="admin-name">Administrateur</div><div class="admin-role">Accès complet</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu">☰</button>
+          <div class="breadcrumb">MEDIA GRAPHICS <span style="padding:0 7px;color:#c3c8d0">/</span><strong id="breadcrumb">Tableau de bord</strong></div>
+        </div>
+        <div class="top-right">
+          <div class="today-label">Aujourd’hui <span id="topDate"></span></div>
+          <div class="avatar top-avatar">AD</div>
+          <button class="secondary-btn" id="adminLogout">Déconnexion</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow" id="eyebrow">Vue d’ensemble</div>
+            <h1 id="pageTitle">Bonjour, Administrateur <span aria-hidden="true">👋</span></h1>
+            <div class="subtitle" id="pageSubtitle">Voici le résumé de l’activité de votre équipe aujourd’hui.</div>
+          </div>
+          <button class="primary-btn" id="headingAction">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Ajouter un membre</span>
+          </button>
+        </section>
+
+        <div id="pageContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <section class="member-space" id="memberSpace" hidden></section>
+
+  <div class="modal-backdrop" id="memberModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="memberForm">
+      <div class="modal-head"><h2 id="modalTitle">Ajouter un membre</h2><button class="close-btn" type="button" id="closeModal" aria-label="Fermer">×</button></div>
+      <div class="form-grid">
+        <div class="field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" required maxlength="40" autocomplete="given-name"></div>
+        <div class="field"><label for="lastName">Nom</label><input id="lastName" name="lastName" required maxlength="40" autocomplete="family-name"></div>
+        <div class="field full"><label for="role">Poste / service</label><input id="role" name="role" required maxlength="60" placeholder="Ex. Graphiste"></div>
+        <div class="form-error" id="formError" aria-live="polite"></div>
+      </div>
+      <div class="modal-actions"><button class="secondary-btn" type="button" id="cancelModal">Annuler</button><button class="primary-btn" type="submit">Enregistrer le membre</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js" defer></script>
+</body>
+</html>
