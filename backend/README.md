@@ -8,6 +8,8 @@ Socle Node.js/Express et PostgreSQL du backend.
 - API Express : Render, avec le blueprint `backend/render.yaml`.
 - PostgreSQL : Neon.
 
+Dans les paramètres du projet Vercel, laissez **Root Directory** vide (racine du dépôt). Le frontend est un site statique; le backend Express ne doit pas être déployé par Vercel.
+
 Dans Render, renseignez les variables secrètes `DATABASE_URL` (URL de connexion Neon avec SSL) et `FRONTEND_URL` (URL HTTPS exacte de la PWA sur Vercel, sans `/` final). Ne placez jamais ces valeurs dans le dépôt.
 
 Renseignez aussi `SESSION_SECRET` avec une valeur aléatoire d’au moins 32 caractères et `ADMIN_INITIAL_PASSWORD` avec un mot de passe provisoire d’au moins 12 caractères. Après avoir configuré `DATABASE_URL`, exécutez `npm run db:migrate`, puis `npm run db:bootstrap-admin` depuis le Shell du service Render. Supprimez ensuite `ADMIN_INITIAL_PASSWORD` des variables Render. Le point de santé `/api/health` ne répond correctement que lorsque PostgreSQL est joignable.
