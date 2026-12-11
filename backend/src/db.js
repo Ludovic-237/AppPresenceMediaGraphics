@@ -5,7 +5,10 @@ const { Pool } = pg;
 export const isDatabaseConfigured = Boolean(process.env.DATABASE_URL);
 
 export const pool = isDatabaseConfigured
-  ? new Pool({ connectionString: process.env.DATABASE_URL })
+  ? new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: false },
+    })
   : null;
 
 export async function checkDatabase() {
