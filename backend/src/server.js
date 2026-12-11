@@ -10,8 +10,8 @@ if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
   throw new Error("SESSION_SECRET doit contenir au moins 32 caractères.");
 }
 
-const app = createApp();
+const PORT = process.env.PORT || 10000;
 
-app.listen(port, function () {
-  console.log(`Backend MEDIA GRAPHICS démarré sur http://localhost:${port}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Backend MEDIA GRAPHICS démarré sur le port ${PORT}`);
 });
