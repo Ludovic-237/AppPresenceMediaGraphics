@@ -13,3 +13,9 @@ export async function checkDatabase() {
   await pool.query("SELECT 1");
   return "connected";
 }
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false,
+  },
+});
