@@ -34,14 +34,24 @@ export function createApp() {
       credentials: true
     })
   );
-  const allowedOrigin = process.env.FRONTEND_URL || "http://localhost:5500";
-  app.use(function (request, response, next) {
-    if (!["GET", "HEAD", "OPTIONS"].includes(request.method) && request.get("origin") !== allowedOrigin) {
-      response.status(403).json({ error: "Origine de requête non autorisée." });
-      return;
-    }
-    next();
-  });
+  const allowedOrigin = (process.env.FRONTEND_URL || "http://localhost:5500")
+  .trim()
+  .replace(/\/+$/, "");
+
+app.use(function (request, response, next) {
+  const requestOrigin = (request.get("origin") || "")
+    .trim()
+    .replace(/\/+$/, "");
+
+  if (
+    !["GET", "HEAD", "OPTIONS"].includes(request.method) &&
+    requestOrigin !== allowedOrigin
+  ) {
+    response.status(403).json({ error: "Origine de requête non autorisée." });
+    return;
+  }
+  next();
+});
   app.use(express.json({ limit: "1mb" }));
   app.use(session({
     name: "mg.sid",
