@@ -15,7 +15,7 @@ async function bootstrapAdmin() {
   const loginId = (process.env.ADMIN_LOGIN_ID || "").trim().toLowerCase();
   const displayName = (process.env.ADMIN_DISPLAY_NAME || "").trim();
   const password = process.env.ADMIN_INITIAL_PASSWORD || "";
-  if (!loginId && !displayName && !password) return;
+  if (!password) return;
   if (!/^[a-z0-9._-]{3,64}$/.test(loginId) || !displayName ||
       password.length < 12 || password.length > 1024) {
     throw new Error("Les variables administrateur sont invalides.");
