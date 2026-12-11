@@ -135,7 +135,7 @@
       function getRecord(date, id) {
         const record = state.attendance[date] && state.attendance[date][id];
         if (!record) return { status: "pending", arrivalTime: "", departureTime: "" };
-        const arrivalTime = record.arrivalTime || ((record.status === "present" || record.status === "late") ? record.time || "" : "");
+        const arrivalTime = record.arrivalTime || "";
         return {
           status: record.status || (arrivalTime ? "present" : "pending"),
           arrivalTime: arrivalTime,
@@ -187,7 +187,7 @@
           const route = action === "absent"
             ? "/attendance/" + encodeURIComponent(id) + "/absence"
             : "/attendance/" + action;
-          const result = await apiRequest(route, { method: "POST" });
+          await apiRequest(route, { method: "POST" });
           await loadAttendance(todayKey);
           const updated = getRecord(todayKey, id);
           const time = action === "departure" ? updated.departureTime : updated.arrivalTime;
@@ -196,7 +196,6 @@
           render();
           const message = lateArrival ? "arrivée tardive enregistrée (présent) à " : action === "arrival" ? "arrivée enregistrée à " : action === "departure" ? "départ enregistré à " : "absence enregistrée";
           showToast(fullName(person) + " : " + message + (time ? time + "." : "."));
-          return result;
         } catch (error) {
           showToast(error.message);
           return;
