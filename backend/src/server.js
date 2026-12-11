@@ -12,6 +12,6 @@ if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
 
 const app = createApp();
 
-app.listen(port, function () {
-  console.log(`Backend MEDIA GRAPHICS démarré sur http://localhost:${port}`);
+app.listen(port, "0.0.0.0", function () {
+  console.log(`Backend MEDIA GRAPHICS démarré sur le port ${port}`);
 });
