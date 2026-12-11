@@ -2,23 +2,10 @@ import pg from "pg";
 
 const { Pool } = pg;
 
-const databaseUrl = (process.env.DATABASE_URL || "").trim().replace(/^<(.+)>$/, "$1");
-export const isDatabaseConfigured = Boolean(databaseUrl);
+export const isDatabaseConfigured = Boolean(process.env.DATABASE_URL);
 
-let isLocalDatabase = false;
-try {
-  isLocalDatabase = ["localhost", "127.0.0.1", "::1"].includes(
-    new URL(databaseUrl).hostname
-  );
-} catch {
-  isLocalDatabase = false;
-}
-
-export const pool = databaseUrl
-  ? new Pool({
-      connectionString: databaseUrl,
-      ssl: isLocalDatabase ? false : { rejectUnauthorized: false },
-    })
+export const pool = isDatabaseConfigured
+  ? new Pool({ connectionString: process.env.DATABASE_URL })
   : null;
 
 export async function checkDatabase() {

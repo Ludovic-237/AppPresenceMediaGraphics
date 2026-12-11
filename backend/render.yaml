@@ -18,7 +18,7 @@ services:
       - key: BUSINESS_TIME_ZONE
         value: Africa/Douala
       - key: ADMIN_LOGIN_ID
-        value: adminjulia
+        value: admin
       - key: ADMIN_DISPLAY_NAME
         value: Administrateur
       - key: ADMIN_INITIAL_PASSWORD
