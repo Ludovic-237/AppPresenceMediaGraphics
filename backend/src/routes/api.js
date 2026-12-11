@@ -31,6 +31,34 @@ function sendDatabaseError(error, response, next) {
 export function createApiRouter() {
   const router = express.Router();
 
+  router.post("/auth/register", async function (request, response, next) {
+    try {
+      const body = request.body && typeof request.body === "object" ? request.body : {};
+      const loginId = typeof body.loginId === "string" ? body.loginId.trim().toLowerCase() : "";
+      const displayName = typeof body.displayName === "string" ? body.displayName.trim() : "";
+      const jobTitle = typeof body.jobTitle === "string" ? body.jobTitle.trim() : "";
+      const password = typeof body.password === "string" ? body.password : "";
+      if (!/^[a-z0-9._-]{3,64}$/.test(loginId) || !displayName || displayName.length > 120 ||
+          !jobTitle || jobTitle.length > 120 || password.length < 12 || password.length > 1024) {
+        response.status(400).json({
+          error: "Identifiant valide, nom, poste et mot de passe d’au moins 12 caractères requis."
+        });
+        return;
+      }
+
+      const passwordHash = await bcrypt.hash(password, 12);
+      const result = await pool.query(
+        `INSERT INTO users (login_id, password_hash, role, display_name, job_title)
+         VALUES ($1, $2, 'staff', $3, $4)
+         RETURNING id, login_id, role, display_name, job_title`,
+        [loginId, passwordHash, displayName, jobTitle]
+      );
+      response.status(201).json({ user: publicUser(result.rows[0]) });
+    } catch (error) {
+      sendDatabaseError(error, response, next);
+    }
+  });
+
   router.post("/auth/login", async function (request, response, next) {
     try {
       const body = request.body && typeof request.body === "object" ? request.body : {};

@@ -76,6 +76,12 @@ app.use(function (request, response, next) {
     standardHeaders: "draft-7",
     legacyHeaders: false
   }));
+  app.use("/api/auth/register", rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: "draft-7",
+    legacyHeaders: false
+  }));
 
   app.get("/api/health", async function (_request, response, next) {
     try {

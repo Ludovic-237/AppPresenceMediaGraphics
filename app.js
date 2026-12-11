@@ -379,6 +379,9 @@
         document.getElementById("loginScreen").hidden = false;
         document.getElementById("loginForm").reset();
         document.getElementById("loginError").textContent = "";
+        document.getElementById("loginSuccess").hidden = true;
+        document.getElementById("loginPanel").hidden = false;
+        document.getElementById("registrationPanel").hidden = true;
       }
 
       document.getElementById("loginForm").addEventListener("submit", async function (event) {
@@ -411,6 +414,55 @@
 
       document.getElementById("loginRole").addEventListener("change", function (event) {
         document.getElementById("loginId").placeholder = event.target.value === "admin" ? "Identifiant administrateur" : "Identifiant membre";
+      });
+      document.getElementById("showRegistration").addEventListener("click", function () {
+        document.getElementById("loginPanel").hidden = true;
+        document.getElementById("registrationPanel").hidden = false;
+        document.getElementById("registrationError").textContent = "";
+      });
+      document.getElementById("showLogin").addEventListener("click", function () {
+        document.getElementById("registrationPanel").hidden = true;
+        document.getElementById("loginPanel").hidden = false;
+        document.getElementById("registrationError").textContent = "";
+      });
+      document.getElementById("registrationForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const formData = new FormData(form);
+        const firstName = String(formData.get("firstName") || "").trim();
+        const lastName = String(formData.get("lastName") || "").trim();
+        const jobTitle = String(formData.get("jobTitle") || "").trim();
+        const loginId = String(formData.get("loginId") || "").trim();
+        const password = String(formData.get("password") || "");
+        const errorElement = document.getElementById("registrationError");
+        errorElement.textContent = "";
+        const submitButton = event.currentTarget.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        try {
+          await apiRequest("/auth/register", {
+            method: "POST",
+            body: {
+              loginId: loginId,
+              displayName: firstName + " " + lastName,
+              jobTitle: jobTitle,
+              password: password
+            }
+          });
+          form.reset();
+          document.getElementById("registrationPanel").hidden = true;
+          document.getElementById("loginPanel").hidden = false;
+          document.getElementById("loginRole").value = "staff";
+          document.getElementById("loginId").value = loginId;
+          document.getElementById("loginPassword").value = "";
+          document.getElementById("loginError").textContent = "";
+          const successElement = document.getElementById("loginSuccess");
+          successElement.textContent = "Compte créé. Connecte-toi avec ton identifiant et ton mot de passe.";
+          successElement.hidden = false;
+        } catch (error) {
+          errorElement.textContent = error.message;
+        } finally {
+          submitButton.disabled = false;
+        }
       });
       document.getElementById("adminLogout").addEventListener("click", logout);
       document.getElementById("memberSpace").addEventListener("click", function (event) {

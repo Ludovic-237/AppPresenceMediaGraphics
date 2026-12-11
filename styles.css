@@ -204,8 +204,10 @@
     .auth-intro { color: var(--muted); font-size: 12px; line-height: 1.6; margin-bottom: 22px; }
     .auth-fields { display: grid; gap: 14px; }
     .auth-error { color: var(--red); font-size: 11px; min-height: 16px; }
+    .auth-success { color: #138258; font-size: 11px; line-height: 1.5; }
     .demo-credentials { background: #f7f8fb; border: 1px solid var(--line); border-radius: 7px; color: #707b8b; font-size: 10px; line-height: 1.6; margin-top: 17px; padding: 11px 12px; }
     .demo-credentials strong { color: #485365; }
+    .auth-switch { display: block; margin: 12px auto 0; }
     .install-app { margin-top: 12px; width: 100%; }
     .install-help { color: var(--muted); font-size: 10px; line-height: 1.5; margin: 10px 0 0; text-align: center; }
     .member-space { min-height: 100vh; }

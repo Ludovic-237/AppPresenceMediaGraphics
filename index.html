@@ -15,37 +15,75 @@
 </head>
 <body>
   <section class="auth-screen" id="loginScreen">
-    <form class="auth-card" id="loginForm">
+    <div class="auth-card">
       <div class="auth-brand">
         <img class="auth-logo" src="assets/media-graphics-logo.jpg" alt="Logo MEDIA GRAPHICS">
       </div>
-      <h1>Connexion</h1>
-      <p class="auth-intro">Connectez-vous pour accéder à votre espace personnel ou au tableau de bord administrateur.</p>
-      <div class="auth-fields">
-        <div class="field">
-          <label for="loginRole">Type de compte</label>
-          <select id="loginRole">
-            <option value="staff">Membre du personnel</option>
-            <option value="admin">Administrateur</option>
-          </select>
+      <div id="loginPanel">
+        <h1>Connexion</h1>
+        <p class="auth-intro">Connectez-vous pour accéder à votre espace personnel ou au tableau de bord administrateur.</p>
+        <form id="loginForm">
+          <div class="auth-fields">
+            <div class="field">
+              <label for="loginRole">Type de compte</label>
+              <select id="loginRole">
+                <option value="staff">Membre du personnel</option>
+                <option value="admin">Administrateur</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="loginId">Identifiant</label>
+              <input id="loginId" name="loginId" required autocomplete="username" placeholder="Ex. jean.dupont">
+            </div>
+            <div class="field">
+              <label for="loginPassword">Mot de passe</label>
+              <input id="loginPassword" name="loginPassword" type="password" required autocomplete="current-password">
+            </div>
+            <div class="auth-error" id="loginError" aria-live="polite"></div>
+            <div class="auth-success" id="loginSuccess" aria-live="polite" hidden></div>
+            <button class="primary-btn" type="submit" style="width:100%">Se connecter</button>
+          </div>
+        </form>
+        <div class="demo-credentials" id="demoCredentials">
+          Les membres peuvent créer leur compte. Une connexion Internet est nécessaire.
         </div>
-        <div class="field">
-          <label for="loginId">Identifiant</label>
-          <input id="loginId" name="loginId" required autocomplete="username" placeholder="Ex. mg-001">
-        </div>
-        <div class="field">
-          <label for="loginPassword">Mot de passe</label>
-          <input id="loginPassword" name="loginPassword" type="password" required autocomplete="current-password">
-        </div>
-        <div class="auth-error" id="loginError" aria-live="polite"></div>
-        <button class="primary-btn" type="submit" style="width:100%">Se connecter</button>
+        <button class="text-btn auth-switch" id="showRegistration" type="button">Créer un compte membre</button>
+        <button class="secondary-btn install-app" id="installApp" type="button" hidden>Installer l’application</button>
+        <p class="install-help" id="installHelp" hidden>Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
       </div>
-      <div class="demo-credentials" id="demoCredentials">
-        Les identifiants sont fournis par l’administrateur. Une connexion Internet est nécessaire.
+      <div id="registrationPanel" hidden>
+        <h1>Inscription du personnel</h1>
+        <p class="auth-intro">Crée ton compte membre. Ton identifiant et ton mot de passe seront tes accès à l’application.</p>
+        <form id="registrationForm">
+          <div class="auth-fields">
+            <div class="field">
+              <label for="registrationFirstName">Prénom</label>
+              <input id="registrationFirstName" name="firstName" required maxlength="60" autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="registrationLastName">Nom</label>
+              <input id="registrationLastName" name="lastName" required maxlength="60" autocomplete="family-name">
+            </div>
+            <div class="field">
+              <label for="registrationJobTitle">Poste / service</label>
+              <input id="registrationJobTitle" name="jobTitle" required maxlength="120" placeholder="Ex. Graphiste">
+            </div>
+            <div class="field">
+              <label for="registrationLoginId">Identifiant</label>
+              <input id="registrationLoginId" name="loginId" required minlength="3" maxlength="64" pattern="[A-Za-z0-9._-]{3,64}" autocomplete="username" placeholder="Ex. jean.dupont">
+            </div>
+            <div class="field">
+              <label for="registrationPassword">Mot de passe</label>
+              <input id="registrationPassword" name="password" type="password" required minlength="12" maxlength="1024" autocomplete="new-password">
+              <small>Au moins 12 caractères.</small>
+            </div>
+            <div class="auth-error" id="registrationError" aria-live="polite"></div>
+            <button class="primary-btn" type="submit" style="width:100%">Créer mon compte</button>
+          </div>
+        </form>
+        <button class="text-btn auth-switch" id="showLogin" type="button">J’ai déjà un compte · Connexion</button>
       </div>
-      <button class="secondary-btn install-app" id="installApp" type="button" hidden>Installer l’application</button>
-      <p class="install-help" id="installHelp" hidden>Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
-    </form>
+    </div>
   </section>
 
   <div class="app" id="appShell" hidden>

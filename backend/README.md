@@ -17,6 +17,7 @@ Renseignez aussi `SESSION_SECRET` avec une valeur aléatoire d’au moins 32 car
 ## Routes API
 
 - `POST /api/auth/login` — connexion avec `loginId` et `password`.
+- `POST /api/auth/register` — inscription publique d’un compte membre avec `loginId`, `displayName`, `jobTitle` et un mot de passe d’au moins 12 caractères. Les comptes créés deviennent immédiatement actifs et apparaissent dans le registre du personnel.
 - `GET /api/auth/me`, `POST /api/auth/logout`, `POST /api/auth/password`.
 - `GET /api/staff`, `POST /api/staff`, `DELETE /api/staff/:loginId` — réservées à l’administrateur. La création d’un membre exige un mot de passe initial d’au moins 12 caractères.
 - `GET /api/attendance?date=AAAA-MM-JJ` — registre du jour pour l’administrateur, historique personnel pour un membre.
