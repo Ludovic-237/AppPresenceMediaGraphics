@@ -41,9 +41,7 @@
         <button class="primary-btn" type="submit" style="width:100%">Se connecter</button>
       </div>
       <div class="demo-credentials" id="demoCredentials">
-        <strong>Comptes de démonstration</strong><br>
-        Personnel : identifiant visible dans la liste du personnel, mot de passe provisoire <strong>MG-2026</strong>.<br>
-        Administrateur : <strong>admin</strong> / <strong>MG-Admin-2026</strong>.
+        Les identifiants sont fournis par l’administrateur. Une connexion Internet est nécessaire.
       </div>
       <button class="secondary-btn install-app" id="installApp" type="button" hidden>Installer l’application</button>
       <p class="install-help" id="installHelp" hidden>Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
@@ -108,6 +106,8 @@
         <div class="field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" required maxlength="40" autocomplete="given-name"></div>
         <div class="field"><label for="lastName">Nom</label><input id="lastName" name="lastName" required maxlength="40" autocomplete="family-name"></div>
         <div class="field full"><label for="role">Poste / service</label><input id="role" name="role" required maxlength="60" placeholder="Ex. Graphiste"></div>
+        <div class="field full"><label for="staffLoginId">Identifiant de connexion</label><input id="staffLoginId" name="staffLoginId" required minlength="3" maxlength="64" pattern="[A-Za-z0-9._-]{3,64}" autocomplete="off" placeholder="Ex. jean.dupont"></div>
+        <div class="field full"><label for="staffPassword">Mot de passe initial</label><input id="staffPassword" name="staffPassword" type="password" required minlength="12" maxlength="1024" autocomplete="new-password"><small>Au moins 12 caractères.</small></div>
         <div class="form-error" id="formError" aria-live="polite"></div>
       </div>
       <div class="modal-actions"><button class="secondary-btn" type="button" id="cancelModal">Annuler</button><button class="primary-btn" type="submit">Enregistrer le membre</button></div>
